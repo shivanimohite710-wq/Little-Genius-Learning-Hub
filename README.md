@@ -66,3 +66,28 @@ To create an engaging and child-friendly learning environment where children can
 ### Learning Modules Dashboard
 
 ![Little Genius Learning Hub Dashboard](project-dashboard.png)
+
+
+### Alphabet Learning
+![Alphabet](alphabet-learning.png)
+
+### Numbers Learning
+![Numbers](numbers.png)
+
+### Flowers Learning
+![Flowers](flowers.png)
+
+### Colours Learning
+![Colours](colours.png)
+
+### Body Parts Learning
+![Body Parts](body-parts.png)
+
+### Fruits Learning
+![Fruits](fruits.png)
+
+### Stories
+![Stories](stories.png)
+
+### Quiz History
+![Quiz History](quiz-history.png)
