@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +20,6 @@ body {
     100% { background: linear-gradient(to right, #a18cd1, #fbc2eb); }
 }
 
-/* HEADER FIXED */
 .header {
     display: flex;
     justify-content: space-between;
@@ -61,6 +61,7 @@ body {
     font-size: 22px;
     color: yellow;
     font-weight: bold;
+    margin: 15px;
 }
 
 .container {
@@ -89,6 +90,7 @@ body {
     height: 150px;
     border-radius: 15px;
     cursor: pointer;
+    object-fit: cover;
 }
 
 .name {
@@ -112,9 +114,14 @@ button:hover {
     background: #e91e63;
 }
 
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
 /* QUIZ */
 .quiz-box {
-    background:pink;
+    background: pink;
     padding: 20px;
     margin: 20px;
     border-radius: 20px;
@@ -137,23 +144,8 @@ button:hover {
 }
 
 /* POPUPS */
-.popup {
-    display: none;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: yellow;
-    padding: 20px 40px;
-    border-radius: 20px;
-    font-size: 24px;
-    font-weight: bold;
-    border: 4px solid red;
-    z-index: 100;
-}
-
 .factPopup {
-    display:none;
+    display: none;
     position: fixed;
     top: 50%;
     left: 50%;
@@ -164,6 +156,13 @@ button:hover {
     font-size: 20px;
     border: 4px solid #ff4081;
     z-index: 200;
+}
+
+#result {
+    font-size: 22px;
+    color: green;
+    font-weight: bold;
+    margin: 15px;
 }
 </style>
 </head>
@@ -177,18 +176,43 @@ button:hover {
     <a href="colours.php"><button>➡</button></a>
 </div>
 
-<div class="score">Score: <span id="score">0</span> ⭐</div>
+<div class="score">
+    Score: <span id="score">0</span> ⭐
+</div>
 
 <div class="container" id="flowerContainer"></div>
 
+<!-- QUIZ -->
 <div class="quiz-box">
+
     <h2>🎮 Flower Quiz Challenge</h2>
+
+    <p id="questionCount">Question 1 / 10</p>
+
     <p id="quizQuestion"></p>
-    <img id="quizImage" width="160" style="border-radius:15px;"><br><br>
+
+    <img id="quizImage" width="160"
+         height="160" style="border-radius:15px; object-fit:cover;">
+
+    <br><br>
+
     <div class="options" id="quizOptions"></div>
-    <button onclick="nextQuestion()">Next Question ➡</button>
+
+    <p id="feedback"></p>
+
+    <button id="nextBtn" onclick="nextQuestion()">
+        Next Question ➡
+    </button>
+
+    <div id="result"></div>
+
+    <button id="restartBtn" onclick="restartQuiz()" style="display:none;">
+        🔄 Play Again
+    </button>
+
 </div>
 
+<!-- FACT POPUP -->
 <div id="factPopup" class="factPopup">
     <p id="factText"></p>
     <button onclick="closeFact()">Close</button>
@@ -196,112 +220,304 @@ button:hover {
 
 <script>
 
-/* ✅ FULL FLOWERS LIST (ALL RESTORED) */
+/* FLOWERS LIST */
+
 const flowers = [
-{name:"Rose", image:"Rose.jpeg", fact:"Rose is a symbol of love."},
-{name:"Lily", image:"Lily.jpeg", fact:"Lily means purity and beauty."},
-{name:"Hibiscus", image:"Hibiscus.jpeg", fact:"Hibiscus can be used for tea."},
-{name:"Marigold", image:"Marigold.jpeg", fact:"Bright yellow sunshine flower."},
-{name:"Sunflower", image:"Sunflower.jpeg", fact:"Follows the sun."},
-{name:"Lotus", image:"Lotus.jpeg", fact:"Grows in mud but blooms clean."},
-{name:"Tulip", image:"Tulip.jpeg", fact:"Blooms in spring."},
-{name:"Jasmine", image:"Jasmine.jpeg", fact:"Smells sweet and used in perfume."},
-{name:"Daisy", image:"Daisy.jpeg", fact:"Closes petals at night."},
-{name:"Orchid", image:"Orchid.jpeg", fact:"Can grow on trees."},
-{name:"Bluebell", image:"Bluebell.jpeg", fact:"Tiny blue bell-shaped flowers."},
-{name:"Chrysanthemum", image:"Chrysanthemum.jpeg", fact:"Comes in many colors."}
+    {name:"Rose", image:"Rose.jpeg", fact:"Rose is a symbol of love."},
+    {name:"Lily", image:"Lily.jpeg", fact:"Lily means purity and beauty."},
+    {name:"Hibiscus", image:"Hibiscus.jpeg", fact:"Hibiscus can be used for tea."},
+    {name:"Marigold", image:"Marigold.jpeg", fact:"Bright yellow sunshine flower."},
+    {name:"Sunflower", image:"Sunflower.jpeg", fact:"Follows the sun."},
+    {name:"Lotus", image:"Lotus.jpeg", fact:"Grows in mud but blooms clean."},
+    {name:"Tulip", image:"Tulip.jpeg", fact:"Blooms in spring."},
+    {name:"Jasmine", image:"Jasmine.jpeg", fact:"Smells sweet and used in perfume."},
+    {name:"Daisy", image:"Daisy.jpeg", fact:"Closes petals at night."},
+    {name:"Orchid", image:"Orchid.jpeg", fact:"Can grow on trees."},
+    {name:"Bluebell", image:"Bluebell.jpeg", fact:"Tiny blue bell-shaped flowers."},
+    {name:"Chrysanthemum", image:"Chrysanthemum.jpeg", fact:"Comes in many colors."}
 ];
 
+/* QUIZ VARIABLES */
+
 let score = 0;
+let questionNumber = 0;
+let currentFlower = {};
+let answered = false;
+let quizFinished = false;
+
+const totalQuestions = 10;
 
 /* SPEECH */
-function speak(text){
+
+function speak(text) {
     window.speechSynthesis.cancel();
+
     let s = new SpeechSynthesisUtterance(text);
     s.rate = 0.7;
+
     window.speechSynthesis.speak(s);
 }
 
 /* FLOWER CARDS */
+
 const container = document.getElementById("flowerContainer");
 
-flowers.forEach(f=>{
-    let card=document.createElement("div");
-    card.className="card";
-    card.innerHTML=`
-        <img src="${f.image}" onclick="speak('${f.name}')">
-        <div class="name">${f.name}</div>
-        <button onclick="showFact('${f.fact}')">📘 Fact</button>
-    `;
+flowers.forEach(f => {
+
+    let card = document.createElement("div");
+
+    card.className = "card";
+
+    let img = document.createElement("img");
+    img.src = f.image;
+    img.alt = f.name;
+    img.onclick = () => speak(f.name);
+
+    let name = document.createElement("div");
+    name.className = "name";
+    name.innerText = f.name;
+
+    let factBtn = document.createElement("button");
+    factBtn.innerText = "📘 Fact";
+    factBtn.onclick = () => showFact(f.fact);
+
+    card.appendChild(img);
+    card.appendChild(name);
+    card.appendChild(factBtn);
+
     container.appendChild(card);
+
 });
 
-function showFact(text){
-    document.getElementById("factText").innerText=text;
-    document.getElementById("factPopup").style.display="block";
+/* FACT POPUP */
+
+function showFact(text) {
+    document.getElementById("factText").innerText = text;
+    document.getElementById("factPopup").style.display = "block";
 }
 
-function closeFact(){
-    document.getElementById("factPopup").style.display="none";
+function closeFact() {
+    document.getElementById("factPopup").style.display = "none";
 }
 
-/* QUIZ */
-let currentFlower={};
-let answered=false;
+/* GENERATE QUESTION */
 
-function generateQuestion(){
-    answered=false;
+function generateQuestion() {
 
-    currentFlower = flowers[Math.floor(Math.random()*flowers.length)];
+    answered = false;
 
-    document.getElementById("quizImage").src=currentFlower.image;
-    document.getElementById("quizQuestion").innerText="What flower is this?";
+    document.getElementById("feedback").innerText = "";
+
+    document.getElementById("questionCount").innerText =
+        "Question " + questionNumber + " / " + totalQuestions;
+
+    currentFlower = flowers[
+        Math.floor(Math.random() * flowers.length)
+    ];
+
+    document.getElementById("quizImage").src = currentFlower.image;
+
+    document.getElementById("quizQuestion").innerText =
+        "What flower is this?";
+
     speak("What flower is this?");
 
-    let options=[currentFlower];
+    let options = [currentFlower];
 
-    while(options.length<4){
-        let r=flowers[Math.floor(Math.random()*flowers.length)];
-        if(!options.includes(r)) options.push(r);
+    while (options.length < 4) {
+
+        let randomFlower =
+            flowers[Math.floor(Math.random() * flowers.length)];
+
+        if (!options.includes(randomFlower)) {
+            options.push(randomFlower);
+        }
     }
 
-    options.sort(()=>Math.random()-0.5);
+    options.sort(() => Math.random() - 0.5);
 
-    let div=document.getElementById("quizOptions");
-    div.innerHTML="";
+    let div = document.getElementById("quizOptions");
 
-    options.forEach(o=>{
-        let btn=document.createElement("button");
-        btn.innerText=o.name;
-        btn.onclick=()=>check(btn,o.name);
+    div.innerHTML = "";
+
+    options.forEach(o => {
+
+        let btn = document.createElement("button");
+
+        btn.innerText = o.name;
+
+        btn.onclick = () => checkAnswer(btn, o.name);
+
         div.appendChild(btn);
+
     });
+
 }
 
-function check(btn,ans){
-    if(answered) return;
-    answered=true;
+/* CHECK ANSWER */
 
-    let buttons=document.querySelectorAll("#quizOptions button");
+function checkAnswer(btn, answer) {
 
-    buttons.forEach(b=>{
-        if(b.innerText===currentFlower.name) b.classList.add("correct");
-        else b.classList.add("wrong");
-        b.disabled=true;
-    });
-
-    if(ans===currentFlower.name){
-        score+=10;
-        document.getElementById("score").innerText=score;
-        speak("Correct!");
-    } else {
-        speak("Wrong!");
+    if (answered || quizFinished) {
+        return;
     }
+
+    answered = true;
+
+    let buttons =
+        document.querySelectorAll("#quizOptions button");
+
+    buttons.forEach(b => {
+
+        if (b.innerText === currentFlower.name) {
+            b.classList.add("correct");
+        } else if (b === btn) {
+            b.classList.add("wrong");
+        }
+
+        b.disabled = true;
+
+    });
+
+    if (answer === currentFlower.name) {
+
+        score += 10;
+
+        document.getElementById("score").innerText = score;
+
+        document.getElementById("feedback").innerText =
+            "🎉 Correct Answer!";
+
+        speak("Correct!");
+
+    } else {
+
+        document.getElementById("feedback").innerText =
+            "❌ Wrong Answer! Correct answer is " + currentFlower.name;
+
+        speak("Wrong answer. The correct answer is " + currentFlower.name);
+
+    }
+
 }
 
-function nextQuestion(){
-    generateQuestion();
+/* NEXT QUESTION */
+
+function nextQuestion() {
+
+    if (quizFinished) {
+        return;
+    }
+
+    if (!answered) {
+
+        alert("Please select an answer first!");
+
+        return;
+    }
+
+    if (questionNumber < totalQuestions) {
+
+        questionNumber++;
+
+        generateQuestion();
+
+    } else {
+
+        finishQuiz();
+
+    }
+
 }
+
+/* FINISH QUIZ */
+
+function finishQuiz() {
+
+    quizFinished = true;
+
+    document.getElementById("quizQuestion").innerText =
+        "🎉 Flower Quiz Completed!";
+
+    document.getElementById("quizImage").style.display = "none";
+
+    document.getElementById("quizOptions").innerHTML = "";
+
+    document.getElementById("feedback").innerText = "";
+
+    document.getElementById("questionCount").innerText =
+        "Quiz Finished!";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+    document.getElementById("result").innerText =
+        "Final Score: " + score + " / 100";
+
+    document.getElementById("restartBtn").style.display = "inline-block";
+
+    speak("Quiz completed. Your final score is " + score);
+
+    /* SAVE SCORE IN DATABASE */
+
+    fetch("save_score.php", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+
+        body:
+            "score=" + score +
+            "&total_questions=10" +
+            "&quiz_name=Flowers Quiz"
+
+    })
+
+    .then(response => response.text())
+
+    .then(data => {
+
+        alert(data);
+
+    })
+
+    .catch(error => {
+
+        alert("Error saving score: " + error);
+
+    });
+
+}
+
+/* RESTART QUIZ */
+
+function restartQuiz() {
+
+    score = 0;
+    questionNumber = 1;
+    answered = false;
+    quizFinished = false;
+
+    document.getElementById("score").innerText = "0";
+
+    document.getElementById("result").innerText = "";
+
+    document.getElementById("feedback").innerText = "";
+
+    document.getElementById("quizImage").style.display = "inline-block";
+
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    document.getElementById("restartBtn").style.display = "none";
+
+    generateQuestion();
+
+}
+
+/* START QUIZ */
+
+questionNumber = 1;
 
 generateQuestion();
 
