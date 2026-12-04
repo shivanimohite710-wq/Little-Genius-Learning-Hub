@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ffd6e7, #ffeaf3);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* Navigation */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #ff8fb1;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.header h1 {
+    font-size: 28px;
+    text-align: center;
+}
+
+.nav-btn {
+    text-decoration: none;
+    background: white;
+    color: #ff4f8b;
+    font-size: 24px;
+    padding: 10px 18px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+/* Main Heading */
+header:not(.header) {
+    text-align: center;
+    padding: 30px;
+}
+
+header h1 {
+    color: #ff4f8b;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 20px;
+    color: #555;
+}
+
+/* Scoreboard */
+.score-display {
+    margin: 20px auto 0;
+    background: white;
+    width: 90%;
+    max-width: 700px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.total-score {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff4f8b;
+}
+
+.quiz-scores {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.score-badge {
+    display: inline-block;
+    background: #ff8fb1;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 15px;
+}
+
+/* Main Container */
+.container {
+    width: 95%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Section Titles */
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: #ff4f8b;
+    margin: 30px 0;
+}
+
+/* Animal Cards */
+.animal-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.animal-card {
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    padding-bottom: 15px;
+}
+
+.animal-card:hover {
+    transform: translateY(-8px);
+}
+
+.animal-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.animal-card h3 {
+    color: #ff4f8b;
+    padding: 15px;
+}
+
+.animal-card button {
+    background: #ff8fb1;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 15px;
+}
+
+.animal-card button:hover {
+    background: #ff4f8b;
+}
+
+/* Quiz Sections */
+.quiz-section {
+    margin-top: 40px;
+}
+
+.quiz-box {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.quiz-box h3 {
+    color: #ff4f8b;
+    margin-bottom: 20px;
+}
+
+/* Input */
+input {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+    border: 2px solid #ff8fb1;
+    border-radius: 15px;
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+/* Buttons */
+.quiz-btn,
+.gk-btn,
+.match-btn {
+    background: #ff8fb1;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 18px;
+    margin: 8px;
+    transition: 0.3s;
+}
+
+.quiz-btn:hover,
+.gk-btn:hover,
+.match-btn:hover {
+    background: #ff4f8b;
+    transform: scale(1.05);
+}
+
+.secondary {
+    background: #ffb6c1;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Result */
+.result-display {
+    margin-top: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff4f8b;
+    min-height: 28px;
+}
+
+/* Scrambled Word */
+.scrambled-display {
+    font-size: 36px;
+    color: #ff4f8b;
+    font-weight: bold;
+    margin: 20px 0;
+    letter-spacing: 5px;
+}
+
+/* Quiz Options */
+.gk-options,
+.match-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .quiz-btn,
+    .gk-btn,
+    .match-btn {
+        max-width: 100%;
+    }
+}
