@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Genius Learning Hub</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', cursive;
+    background: #fff8e1;
+    text-align: center;
+    color: #444;
+}
+
+header {
+    background: #ff91b5;
+    padding: 25px;
+    color: white;
+}
+
+header h1 {
+    font-size: 32px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+.hero {
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    color: #e75480;
+    font-size: 28px;
+}
+
+.hero p {
+    margin: 15px auto;
+    max-width: 600px;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    padding: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 25px 10px;
+    border-radius: 18px;
+    box-shadow: 0 3px 10px #0001;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #ffe4ef;
+}
+
+.card span {
+    font-size: 40px;
+}
+
+.card h3 {
+    color: #e75480;
+    margin-top: 10px;
+}
+
+#content {
+    padding: 25px;
+    max-width: 800px;
+    margin: auto;
+}
+
+button {
+    background: #ff91b5;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin: 10px;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #e75480;
+}
+
+footer {
+    background: #ff91b5;
+    color: white;
+    padding: 18px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌈 Little Genius Learning Hub</h1>
+    <p>Learn • Explore • Enjoy</p>
+</header>
+
+<section class="hero">
+    <h2>Welcome Little Learners! 🎉</h2>
+    <p>
+        Welcome to a colourful world of learning.
+        Explore alphabets, numbers, animals, flowers,
+        colours and exciting stories.
+    </p>
+</section>
+
+<section class="modules">
+
+    <div class="card" onclick="showModule('Alphabet')">
+        <span>🔤</span>
+        <h3>Alphabets</h3>
+    </div>
+
+    <div class="card" onclick="showModule('Numbers')">
+        <span>🔢</span>
+        <h3>Numbers</h3>
+    </div>
+
+    <div class="card" onclick="showModule('Animals')">
+        <span>🐘</span>
+        <h3>Animals</h3>
+    </div>
+
+    <div class="card" onclick="showModule('Flowers')">
+        <span>🌸</span>
+        <h3>Flowers</h3>
+    </div>
+
+    <div class="card" onclick="showModule('Colours')">
+        <span>🎨</span>
+        <h3>Colours</h3>
+    </div>
+
+    <div class="card" onclick="showModule('Stories')">
+        <span>📖</span>
+        <h3>Stories</h3>
+    </div>
+
+    <div class="card" onclick="showModule('Body Parts')">
+        <span>👀</span>
+        <h3>Body Parts</h3>
+    </div>
+
+</section>
+
+<section id="content">
+    <h2>Choose a learning module! 🌟</h2>
+</section>
+
+<footer>
+    <p>© 2026 Little Genius Learning Hub</p>
+    <p>Happy Learning! 💖</p>
+</footer>
+
+<script>
+function showModule(name) {
+    document.getElementById("content").innerHTML =
+        "<h2>Welcome to " + name + "! 🌟</h2>" +
+        "<p>Let's learn something new today!</p>" +
+        "<button onclick='speakText(\"Welcome to " +
+        name + "\")'>🔊 Listen</button>";
+}
+
+function speakText(text) {
+    let speech = new SpeechSynthesisUtterance(text);
+    speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
