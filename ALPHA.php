@@ -89,6 +89,7 @@ $alphabets = [
     <div id="options"></div>
     <p id="result" style="font-weight:bold;color:#d84315;"></p>
     <button onclick="nextQuestion()">Next ➡</button>
+<button onclick="finishQuiz()">Finish Quiz</button>
 </div>
 
 <script>
@@ -103,6 +104,9 @@ const data = {
 
 let keys = Object.keys(data);
 let current = null;
+let score = 0;
+let totalQuestions = 0;
+let answered = false;
 
 function speak(text) {
     let utter = new SpeechSynthesisUtterance(text);
@@ -111,9 +115,11 @@ function speak(text) {
 }
 
 function nextQuestion() {
+    answered = false;
     document.getElementById("result").innerText = "";
     const rand = Math.floor(Math.random() * keys.length);
     current = keys[rand];
+    totalQuestions++;
     const questionWord = data[current][0];
     document.getElementById("question").innerText = Which image shows "${questionWord}"?;
 
@@ -133,13 +139,30 @@ function nextQuestion() {
 }
 
 function checkAnswer(k) {
+    if (answered) return;
     if (k === current) {
+    answered = true;
+    score++;
         document.getElementById("result").innerText = "🎉 Correct!";
         speak("Correct!");
     } else {
         document.getElementById("result").innerText = "❌ Wrong! Try again.";
         speak("Wrong! Try again.");
     }
+}
+function finishQuiz() {
+    fetch("save_score.php", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "score=" + score +
+          "&total_questions=" + totalQuestions +
+          "&quiz_name=Alphabet Quiz"
+})
+.then(response => response.text())
+.then(data => alert(data))
+.catch(error => alert("Error saving score"));
 }
 
 window.onload = nextQuestion;
