@@ -12,10 +12,9 @@ It provides colourful learning modules, images, quizzes and voice-based learning
 - 🔢 **Number Learning** – Explore numbers from 1 to 100.
 - 🌸 **Flowers Learning** – Learn about different flowers.
 - 🎨 **Colours Learning** – Discover different colours.
-- 🐘 **Animals Learning** – Explore different animals.
 - 🧍 **Body Parts Learning** – Learn about human body parts.
 - 📖 **Stories** – Enjoy stories with voice support.
-- 📝 **Quizzes** – Test learning through interactive quizzes.
+- 📝 **Interactive Quizzes** – Test learning through quizzes.
 - 📊 **Quiz Score History** – Save and view quiz performance.
 - 👤 **User Authentication** – User registration and login.
 - 💌 **Contact Us** – Send messages through the contact page.
