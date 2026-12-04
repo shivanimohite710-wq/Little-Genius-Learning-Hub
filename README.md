@@ -18,6 +18,8 @@ It provides colourful learning modules, images, quizzes and voice-based learning
 - 📊 **Quiz Score History** – Save and view quiz performance.
 - 👤 **User Authentication** – User registration and login.
 - 💌 **Contact Us** – Send messages through the contact page.
+- 🍎 Fruits Learning – Learn about different fruits.
+  📖 Stories – Enjoy stories with voice support.
 
 ## 🛠️ Technologies Used
 
