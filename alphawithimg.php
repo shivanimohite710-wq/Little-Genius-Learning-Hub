@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Kids Learning System - Alphabet Quiz with Score</title>
+<title>Kids Learning System - Image Quiz</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
@@ -146,6 +147,7 @@ button:hover{
 </div>
 
 <!-- Alphabet Cards -->
+
 <div class="alphabet-grid">
 
 <?php
@@ -193,22 +195,20 @@ $alphabets = [
 
 foreach($alphabets as $letter=>$data){
 
-$word=$data[0];
-$image=$data[1];
+    $word=$data[0];
+    $image=$data[1];
 
-echo "
+    echo "
+    <div class='card' onclick=\"speak('$letter for $word')\">
 
-<div class='card' onclick=\"speak('$letter for $word')\">
+        <img src='$image'>
 
-    <img src='$image'>
+        <div class='letter'>$letter</div>
 
-    <div class='letter'>$letter</div>
+        <div class='word'>$word</div>
 
-    <div class='word'>$word</div>
-
-</div>
-
-";
+    </div>
+    ";
 
 }
 
@@ -217,47 +217,60 @@ echo "
 </div>
 
 <!-- Score -->
+
 <div id="scoreBox">
     Score : <span id="score">0</span>
 </div>
 
 <!-- Quiz Start Button -->
+
 <div style="margin-top:20px;">
     <button onclick="startImageQuiz()">Start Image Quiz</button>
 </div>
 
 <!-- Quiz Box -->
+
 <div class="quiz-container">
 
-<div class="quiz-box" id="imageQuiz" style="display:none;">
+    <div class="quiz-box" id="imageQuiz" style="display:none;">
 
-    <img id="quizImage" width="150">
+        <img id="quizImage" width="150">
 
-    <br><br>
+        <br><br>
 
-    <div class="options" id="iOptions"></div>
+        <div class="options" id="iOptions"></div>
 
-    <div id="iResult"></div>
+        <div id="iResult"></div>
 
-    <button id="iNextBtn" onclick="nextImage()">
-        Next
-    </button>
+        <button id="iNextBtn" onclick="nextImage()">
+            Next
+        </button>
 
-</div>
+    </div>
 
 </div>
 
 <script>
 
 // User Data
+
 let userData = {
     imageAttempts:{}
 };
 
 // Score
+
 let score = 0;
 
+// Quiz Variables
+
+let iIndex = 0;
+let iQuiz = [];
+let answered = false;
+let quizFinished = false;
+
 // Voice Function
+
 function speak(text){
 
     let s = new SpeechSynthesisUtterance(text);
@@ -269,16 +282,15 @@ function speak(text){
     window.speechSynthesis.speak(s);
 }
 
-// Quiz Variables
-let iIndex = 0;
-let iQuiz = [];
-
 // Start Quiz
+
 function startImageQuiz(){
 
     iIndex = 0;
     iQuiz = [];
     score = 0;
+    answered = false;
+    quizFinished = false;
 
     document.getElementById("score").textContent = score;
 
@@ -327,9 +339,12 @@ function startImageQuiz(){
 }
 
 // Load Quiz
+
 function loadImageQuiz(){
 
     let q = iQuiz[iIndex];
+
+    answered = false;
 
     document.getElementById("quizImage").src = q.img;
 
@@ -351,7 +366,16 @@ function loadImageQuiz(){
 }
 
 // Check Answer
+
 function checkImage(ans){
+
+    // Prevent multiple answers
+
+    if(answered || quizFinished){
+        return;
+    }
+
+    answered = true;
 
     let correct = iQuiz[iIndex].word;
 
@@ -393,7 +417,12 @@ function checkImage(ans){
 }
 
 // Next Question
+
 function nextImage(){
+
+    if(!answered || quizFinished){
+        return;
+    }
 
     iIndex++;
 
@@ -403,6 +432,8 @@ function nextImage(){
 
     }
     else{
+
+        quizFinished = true;
 
         document.getElementById("iOptions").innerHTML = "";
 
@@ -415,17 +446,37 @@ function nextImage(){
         "none";
 
         speak("Quiz Finished");
+
+        // Save Score in Database
+
         fetch("save_score.php",{
 
-method:"POST",
+            method:"POST",
 
-headers:{
-"Content-Type":"application/x-www-form-urlencoded"
-},
+            headers:{
+                "Content-Type":"application/x-www-form-urlencoded"
+            },
 
-body:"score="+score
+            body:"score="+score+
+                 "&total_questions=10"+
+                 "&quiz_name=Image Quiz"
 
-});
+        })
+
+        .then(response => response.text())
+
+        .then(data => {
+
+            alert(data);
+
+        })
+
+        .catch(error => {
+
+            alert("Error saving score: " + error);
+
+        });
+
     }
 }
 
