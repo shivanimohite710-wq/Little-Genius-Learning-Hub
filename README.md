@@ -59,3 +59,9 @@ To create an engaging and child-friendly learning environment where children can
 ---
 
 **Developed with 💜 for making learning fun!**
+
+## 📸 Project Screenshots
+
+### Learning Modules Dashboard
+
+![Little Genius Learning Hub Dashboard](project-dashboard.png)
